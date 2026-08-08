@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #16181d;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #d7263d;
+  --hover: #f4f5f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181c;
+    --fg: #ececee;
+    --muted: #9aa0aa;
+    --line: #2c2e35;
+    --hover: #212329;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 420px;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 { margin: 0; font-size: 13px; font-weight: 600; }
+
+button {
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--hover); color: var(--fg); }
+
+ul { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
+
+li {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+li:hover { background: var(--hover); }
+
+.row { display: flex; align-items: center; gap: 8px; }
+
+.tag {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.tag.dash { background: #2563eb; }
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.host { color: var(--muted); font-size: 11px; margin-top: 2px; word-break: break-all; }
+
+.empty { color: var(--muted); padding: 18px 12px; margin: 0; }
+.empty[hidden] { display: none; }
+
+.manual {
+  border-top: 1px solid var(--line);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.manual label { font-size: 11px; color: var(--muted); }
+
+textarea {
+  font: 11px/1.45 ui-monospace, Consolas, monospace;
+  color: var(--fg);
+  background: var(--hover);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 8px;
+  resize: vertical;
+  width: 100%;
+}
+
+.parsed { margin: 0; font-size: 11px; color: var(--muted); min-height: 15px; }
+.parsed.bad { color: var(--accent); }
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 7px 12px;
+}
+
+button.primary:hover { background: #b81f33; color: #fff; }
+button.primary:disabled { opacity: .45; cursor: default; }

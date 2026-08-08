@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Stream Grabber — HLS/DASH downloader",
+  "version": "1.0.0",
+  "description": "Ловит HLS (.m3u8) и DASH (.mpd) манифесты на странице и скачивает видео потоком на диск, без ограничений по размеру.",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "tabs",
+    "declarativeNetRequest",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.kinescope.io/*",
+        "https://kinescope.io/*",
+        "https://*.gceuproxy.com/*"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/inject.js"],
+      "matches": [
+        "https://*.kinescope.io/*",
+        "https://kinescope.io/*",
+        "https://*.gceuproxy.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Stream Grabber",
+    "default_popup": "src/popup/popup.html"
+  }
+}

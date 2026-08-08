@@ -1,0 +1,13 @@
+{
+  "name": "stream-grabber",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Расширение Chrome для скачивания HLS/DASH потоков. Сборка не требуется — тут только тесты.",
+  "type": "module",
+  "scripts": {
+    "test": "node test/parsers.test.mjs && node test/kinescope.test.mjs && node test/urls.test.mjs && node test/cenc.test.mjs"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.5"
+  }
+}

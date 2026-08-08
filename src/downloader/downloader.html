@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Stream Grabber</title>
+  <link rel="stylesheet" href="downloader.css">
+</head>
+<body>
+<main>
+  <h1>Скачивание потока</h1>
+  <p class="src" id="src"></p>
+
+  <section id="status" class="card">Читаю манифест…</section>
+
+  <section id="setup" class="card" hidden>
+    <div class="grid">
+      <label>
+        <span>Качество (видео)</span>
+        <select id="video"></select>
+      </label>
+      <label>
+        <span>Аудио</span>
+        <select id="audio"></select>
+      </label>
+      <label>
+        <span>Имя файла</span>
+        <input id="filename" type="text" spellcheck="false">
+      </label>
+      <label>
+        <span>Потоков</span>
+        <input id="concurrency" type="number" min="1" max="16" value="6">
+      </label>
+      <label class="wide">
+        <span>Referer (нужен CDN, иначе 403)</span>
+        <input id="referer" type="text" spellcheck="false">
+      </label>
+      <label class="wide" id="clearkey-wrap" hidden>
+        <span>ClearKey-лицензия (URL /acquire/clearkey)</span>
+        <input id="clearkey-url" type="text" spellcheck="false"
+               placeholder="https://…/acquire/clearkey?token=…">
+      </label>
+    </div>
+
+    <label class="check">
+      <input id="mux" type="checkbox" checked>
+      <span>Собрать видео и аудио в один MP4 (для fMP4-потоков)</span>
+    </label>
+
+    <p class="hint" id="hint"></p>
+
+    <div class="actions">
+      <button id="start" class="primary">Выбрать файл и качать</button>
+    </div>
+  </section>
+
+  <section id="progress" class="card" hidden>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="stats">
+      <span id="pct">0%</span>
+      <span id="segs"></span>
+      <span id="size"></span>
+      <span id="speed"></span>
+      <span id="eta"></span>
+    </div>
+    <div class="actions">
+      <button id="cancel">Отменить</button>
+    </div>
+  </section>
+
+  <section id="result" class="card" hidden></section>
+
+  <details class="log">
+    <summary>Журнал</summary>
+    <pre id="log"></pre>
+  </details>
+</main>
+<script type="module" src="downloader.js"></script>
+</body>
+</html>
